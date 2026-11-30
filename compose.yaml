@@ -1,0 +1,15 @@
+# DOCKER COMPOSE: despliega la imagen del laboratorio en la máquina local.
+# COMANDO: docker compose up --build -d
+# COMPROBACIÓN: http://localhost:8080
+services:
+  unidad2-web:
+    build:
+      context: .                 # Se compila el Dockerfile de este directorio.
+      args:
+        # Vite fija este texto durante el build, no en tiempo de ejecución.
+        VITE_PUBLIC_COURSE_NAME: "Unidad 2 - Docker"
+    image: unidad2-web:local
+    container_name: unidad2-componentes
+    ports:
+      - "8080:80"              # Puerto del equipo : puerto de Nginx.
+    restart: unless-stopped

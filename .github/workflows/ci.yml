@@ -1,0 +1,54 @@
+# GITHUB ACTIONS · INTEGRACIÓN CONTINUA Y DESPLIEGUE OPCIONAL
+# Unidad 2.3.4: comparar CI (verificar cada push/PR) con CD (actualizar host).
+name: CI - pruebas, build e imagen
+
+# CI se activa con push a main, pull request y manualmente desde Actions.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Principio de mínimo privilegio: la verificación solo necesita leer código.
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    # GitHub crea una VM temporal en su nube. NO es el computador del estudiante.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4       # Descarga el repositorio al runner.
+      - uses: actions/setup-node@v4    # Instala la versión de Node para el build.
+        with:
+          node-version: '22'
+      - name: Instalar dependencias
+        # Si se genera package-lock.json, npm ci respeta versiones congeladas.
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Ejecutar pruebas
+        run: npm test
+      - name: Generar build de producción
+        run: npm run build
+      - name: Validar empaquetado Docker
+        run: docker build -t unidad2-web:ci .
+
+  # CD REAL OPCIONAL: no puede desplegar en localhost desde ubuntu-latest.
+  # Para probarlo, el docente debe registrar un runner Linux PROPIO con las
+  # etiquetas self-hosted, linux, lab-docker y Docker/Compose instalados.
+  # También debe definir DEPLOY_LOCAL=true en las variables del repositorio.
+  # SEGURIDAD: usar solo repositorios confiables y runners controlados.
+  desplegar-local:
+    # Solo se ejecuta si main recibió un push Y la variable lo habilita.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_LOCAL == 'true'
+    needs: verificar                       # No desplegar si falló CI.
+    runs-on: [self-hosted, linux, lab-docker]
+    concurrency:
+      group: unidad2-local
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruir y desplegar en el host del runner
+        run: docker compose up --build --detach
+      - name: Comprobar contenedor
+        run: docker compose ps

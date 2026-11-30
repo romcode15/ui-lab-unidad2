@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Identidad del laboratorio">
+  <rect width="64" height="64" rx="14" fill="#67d4c0"/>
+  <path d="M19 18l-9 14 9 14M45 18l9 14-9 14M38 15L26 49" fill="none" stroke="#133150" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+</svg>
