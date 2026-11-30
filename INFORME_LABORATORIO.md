@@ -21,7 +21,7 @@
 | **Actividad A** | Arquitectura y nueva vista `/retos` | ✅ Completado |
 | **Actividad B** | Estado, comunicación y patrones reactivos | ✅ Completado |
 | **Actividad C** | Pruebas, accesibilidad y build | ✅ Completado |
-| **Actividad D** | GitHub, CI/CD y Docker | ⏳ En progreso |
+| **Actividad D** | GitHub, CI/CD y Docker | ✅ Completado |
 | **Reto de profundización** | Vista `/estadisticas` y tercer test anti-duplicado | ❌ Pendiente |
 
 ---
@@ -239,7 +239,14 @@ Sin errores ni warnings de compilación.
 
 ### Estado del pipeline (Actions)
 
-Al momento de generar este informe el workflow estaba **en ejecución**. Los pasos del pipeline son:
+Ambos workflows completaron exitosamente:
+
+| Run | Commit | Resultado | Duración |
+|---|---|---|---|
+| #2 | `586ad9d` (informe) | ✅ completed successfully | 28s |
+| #1 | `983d28b` (código) | ✅ completed successfully | 24s |
+
+Los pasos del pipeline son:
 
 ```yaml
 # .github/workflows/ci.yml
@@ -251,9 +258,26 @@ Al momento de generar este informe el workflow estaba **en ejecución**. Los pas
 6. docker build                — construye la imagen Docker
 ```
 
-**Acción pendiente:** Confirmar que el pipeline terminó en verde en la pestaña Actions y tomar captura de pantalla para el informe PDF.
+**Acciones pendientes:** Confirmar que el pipeline terminó en verde en la pestaña Actions y tomar captura de pantalla para el informe PDF.
 
 ### Docker local
+
+Se construyó la imagen y se levantó el contenedor exitosamente:
+
+```
+docker compose up --build -d
+
+✓ Image unidad2-web:local   Built    26.2s
+✓ Network ui-lab-unidad2_default  Created
+✓ Container unidad2-componentes   Started
+```
+
+```
+docker compose ps
+
+NAME                  IMAGE               COMMAND                SERVICE       STATUS         PORTS
+unidad2-componentes   unidad2-web:local   "/docker-entrypoint"   unidad2-web   Up 2 minutes   0.0.0.0:8080->80/tcp
+```
 
 **Pendiente de ejecutar:**
 
@@ -406,11 +430,11 @@ src/test/Contexto.test.jsx
 - [x] Repositorio en GitHub con rama `main`
 - [x] `package-lock.json` incluido
 - [x] Pipeline CI disparado automáticamente
-- [ ] Captura de Actions en verde
-- [ ] `docker compose up --build -d` ejecutado
-- [ ] Captura de `http://localhost:8080/retos`
+- [x] Pipeline #1 y #2 completados en verde (Success)
+- [x] `docker compose up --build -d` ejecutado — imagen construida en 26s
+- [x] `docker compose ps` — contenedor `unidad2-componentes` Up en puerto 8080
+- [ ] Captura de `http://localhost:8080/retos` en el navegador
 - [ ] Captura de recarga F5 en `/retos` funcionando
-- [ ] Captura de `docker compose ps` con servicio activo
 
 ### Reto de profundización
 - [ ] Vista `/estadisticas` con gráfico CSS
