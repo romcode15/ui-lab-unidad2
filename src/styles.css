@@ -118,3 +118,15 @@ input, select { border: 1px solid #b9cbe3; border-radius: .55rem; padding: .65re
 .resumen-actividades__num--ok { color: #065f46; }
 .resumen-actividades__num--pend { color: #92400e; }
 .resumen-actividades__label { display: block; font-size: .77rem; color: #586b86; margin-top: .15rem; }
+
+
+/* ── GRÁFICO DE BARRAS CSS (EstadisticasPage) ───────────────────────────── */
+.grafico { display: flex; flex-direction: column; gap: .85rem; margin: .5rem 0; }
+.grafico-fila { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: .75rem; }
+.grafico-etiqueta { font-size: .85rem; font-weight: 700; color: #304a6c; text-align: right; }
+.grafico-pista { background: #e8eef8; border-radius: 2rem; height: 22px; overflow: hidden; }
+.grafico-barra { height: 100%; border-radius: 2rem; transition: width .6s cubic-bezier(.4,0,.2,1); min-width: 2px; }
+.grafico-barra--ok    { background: linear-gradient(90deg, #34d399, #059669); }
+.grafico-barra--pend  { background: linear-gradient(90deg, #fbbf24, #d97706); }
+.grafico-barra--avance { background: linear-gradient(90deg, #60a5fa, #2563eb); }
+.grafico-valor { font-size: .88rem; font-weight: 800; color: #245db4; }

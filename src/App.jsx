@@ -12,6 +12,7 @@ import ComunicacionPage from './pages/ComunicacionPage.jsx';
 import CalidadPage from './pages/CalidadPage.jsx';
 import DesplieguePage from './pages/DesplieguePage.jsx';
 import RetosPage from './pages/RetosPage.jsx';
+import EstadisticasPage from './pages/EstadisticasPage.jsx';
 
 // Configuración centralizada del menú: cada entrada tiene una ruta y su etiqueta.
 // ACTIVIDAD DEL ESTUDIANTE: para añadir una nueva página, revisa este arreglo
@@ -25,6 +26,7 @@ const nav = [
   ['/calidad', '05 · Testing y ARIA'],
   ['/despliegue', '06 · Build y Docker'],
   ['/retos', '07 · Retos'],
+  ['/estadisticas', '08 · Estadísticas'],
 ];
 
 export default function App() {
@@ -85,6 +87,7 @@ export default function App() {
           <Route path="/calidad" element={<CalidadPage />} />
           <Route path="/despliegue" element={<DesplieguePage />} />
           <Route path="/retos" element={<RetosPage />} />
+          <Route path="/estadisticas" element={<EstadisticasPage />} />
           {/* :nombre es un parámetro dinámico, leído con useParams(). */}
           <Route path="/despliegue/cliente/:nombre" element={<DesplieguePage />} />
           <Route
