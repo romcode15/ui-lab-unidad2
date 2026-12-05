@@ -1,4 +1,6 @@
-import { createContext, useContext, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { emitirActividadCompletada, escucharActividadesCompletadas } from '../lib/eventBus.js';
+import { puntuacionStore } from '../lib/observableStore.js';
 
 const AppStateContext = createContext(null);
 
@@ -15,11 +17,17 @@ export function AppStateProvider({ children }) {
   };
 
   const actividadesCompletadasRef = useRef([]);
-  actividadesCompletadasRef.current = actividadesCompletadas;
+
+  useEffect(() => escucharActividadesCompletadas(() => puntuacionStore.sumar()), []);
 
   const completarActividad = (id) => {
     if (actividadesCompletadasRef.current.includes(id)) return false;
-    setActividadesCompletadas((actuales) => [...actuales, id]);
+    // La guarda cambia inmediatamente: dos llamadas en el mismo lote de
+    // React deben observar ya la primera transición, antes del siguiente render.
+    const siguientes = [...actividadesCompletadasRef.current, id];
+    actividadesCompletadasRef.current = siguientes;
+    setActividadesCompletadas(siguientes);
+    emitirActividadCompletada(id);
     return true;
   };
 

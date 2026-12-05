@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import PageFrame from '../components/PageFrame.jsx';
 import DemoSection from '../components/DemoSection.jsx';
 import ListaActividades from '../components/ListaActividades.jsx';
 import ResumenActividades from '../components/ResumenActividades.jsx';
 import { useAppState } from '../context/AppStateContext.jsx';
-import { emitirNotificacion, escucharNotificaciones } from '../lib/eventBus.js';
+import { escucharActividadesCompletadas } from '../lib/eventBus.js';
 import { puntuacionStore } from '../lib/observableStore.js';
 
 const ACTIVIDADES_BASE = [
@@ -47,17 +47,17 @@ export default function RetosPage() {
   const [busqueda, setBusqueda] = useState('');
   const [ultimaNotificacion, setUltimaNotificacion] = useState('');
   const { actividadesCompletadas, completarActividad } = useAppState();
+  const { puntos } = useSyncExternalStore(puntuacionStore.subscribe, puntuacionStore.getSnapshot);
 
   useEffect(() => {
-    return escucharNotificaciones((texto) => setUltimaNotificacion(texto));
+    return escucharActividadesCompletadas((id) => {
+      const actividad = ACTIVIDADES_BASE.find((a) => a.id === id);
+      setUltimaNotificacion(`✓ Actividad completada: "${actividad?.titulo ?? id}"`);
+    });
   }, []);
 
   const handleCompletar = (id) => {
-    const esNueva = completarActividad(id);
-    if (!esNueva) return;
-    const actividad = ACTIVIDADES_BASE.find((a) => a.id === id);
-    emitirNotificacion(`✓ Actividad completada: "${actividad?.titulo}"`);
-    puntuacionStore.sumar();
+    completarActividad(id);
   };
 
   const actividadesFiltradas = ACTIVIDADES_BASE.filter((act) => {
@@ -111,6 +111,7 @@ export default function RetosPage() {
           completadas={numCompletadas}
           pendientes={numPendientes}
         />
+        <p className="stat" role="status">Puntuación observada: <strong>{puntos}</strong></p>
       </DemoSection>
 
       <DemoSection titulo="Actividades">
